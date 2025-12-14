@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://kit.fontawesome.com/c3719d08c3.js" crossorigin="anonymous"></script>
+  
+  
+  
+  <title>Sin Diablos, solo Dios</title>
+  <style>
+    body {
+      font-family:"HELVETICA", Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background-color: darkblue;
+      background-image: url(https://wallpapercave.com/wp/wp11380358.jpg);
+      color:whitesmoke;
+    }
+    #carta {
+      display: none;
+      animation: fadeIn 2s,
+      ease-in-out;
+    }
+    @keyframes fadeIn{
+      from{
+        opacity: 0;
+      }
+      to{
+        opacity: 1;}
+      }
+      h1{
+        animation:pulse 1.5s infinite;
+      }
+      @keyframes pulse{
+        0%, 100%{
+          transform: scale(1);
+        }
+        50%{
+          transform:scale(1.1);
+        }
+      }
+      #botonCarta i{
+        margin-right: 5px;
+        color:#ff3366
+      }
+    
+  </style>
+</head>
+<body>  
+  <h1>¡Feliz Navidad!</h1>
+  <p>"Me pregunto ¿cómo estás? Si desde que no estamos juntos, has vuelto a bailar"</p>
+  <p>Isabel...</p>
+
+  <audio id="musica" src="icdr.mp3" loop></audio>
+
+  <button onclick="toggleCarta()"
+  id = "botonCarta">
+  <i class="fa-solid fa-heart"></i> <span
+  id="estadoBoton">Mostrar Carta</span></button>
+  
+
+  <div id="carta">
+    <p>Te escribo esto, usando exactamente el mismo código con el que programé la primer carta que te hice, porque te necesito y porque hay cosas que no merecen ser olvidadas. Vengo a ti porque quiero compartirte muchas cosas, y de corazón, espero quieras leerlas. </p>
+    <p>"A little time with you is all that I get</p>
+    <p>That's all we need because it's all we can take"</p>
+    <p>Te ama, Marco.</p>
+  </div>
+
+  <br>
+    <a href="NEM.pdf" download>
+      <button class="boton-descarga">📄 Descargar libro </button>
+    </a>
+
+  </div>
+
+
+
+  <script>
+    function toggleCarta() {
+      var carta=
+      document. getElementById('carta');
+      var botton =
+      document.getElementById('botonCarta');
+      var estadoBoton=
+      document.getElementById('estadoBoton');
+
+      if(carta.style.display === 'none'){
+        carta.style.display = 'block';
+        estadoBoton.innerText = 'Ocultar carta';
+
+        var musica = document.getElementById('musica');
+        musica.play();
+      } else{
+        carta.style.display= 'none';
+        estadoBoton.innerText='Mostrar Carta';
+      }
+    }
+    
+  </script>
+</body>
+</html>
+
